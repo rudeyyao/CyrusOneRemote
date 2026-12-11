@@ -2,6 +2,8 @@
 
 A small native macOS app to control **Cyrus ONE** and **Cyrus ONE HD** integrated amplifiers over Bluetooth, as a replacement for the discontinued Cyrus remote app.
 
+![Cyrus Remote window](docs/screenshot.png)
+
 > This is an independent hobby project. It is not affiliated with, endorsed by, or supported by Cyrus Audio Ltd. "Cyrus" is a trademark of its owner and is used here only to describe which amplifiers the app works with.
 
 ## Features
