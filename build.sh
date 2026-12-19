@@ -6,14 +6,15 @@
 set -e
 cd "$(dirname "$0")"
 
-VERSION="1.0.0"
-BUILD_NUMBER="1"
+VERSION="1.0.1"
+BUILD_NUMBER="2"
 NAME="Cyrus Remote"
 EXE="CyrusRemote"
 APP="build/$NAME.app"
 
 rm -rf build
-mkdir -p "$APP/Contents/MacOS" build/obj
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" build/obj
+cp icon/AppIcon.icns "$APP/Contents/Resources/"   # drawn by icon/make-icon.swift
 
 for ARCH in arm64 x86_64; do
   echo "Compiling $ARCH…"
@@ -30,6 +31,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleDisplayName</key><string>$NAME</string>
   <key>CFBundleIdentifier</key><string>io.github.cyrusremote</string>
   <key>CFBundleExecutable</key><string>$EXE</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>$VERSION</string>
   <key>CFBundleVersion</key><string>$BUILD_NUMBER</string>
